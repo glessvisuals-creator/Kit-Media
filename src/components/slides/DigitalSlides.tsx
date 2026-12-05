@@ -492,6 +492,28 @@ export function Slide15Contact({
   contact,
   onOpenCustomize,
 }: Slide15ContactProps) {
+  const safeWebsiteHref = (() => {
+    const trimmed = contact.website.trim();
+    if (!trimmed) return null;
+    try {
+      const candidate = /^https?:\/\//i.test(trimmed)
+        ? trimmed
+        : `https://${trimmed}`;
+      const parsed = new URL(candidate);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+        ? parsed.href
+        : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const trimmedEmail = contact.email.trim();
+  const safeEmailHref =
+    trimmedEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+      ? `mailto:${trimmedEmail}`
+      : null;
+
   return (
     <SlideFrame pageNumber={15} divisionLabel="Contact" theme="greige">
       <div className="h-full px-12 md:px-14 py-10 grid grid-cols-12 gap-12 items-center">
@@ -530,13 +552,37 @@ export function Slide15Contact({
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-[#5C574F] mb-1">
                   Website
                 </dt>
-                <dd className="text-sm text-[#292722]">{contact.website}</dd>
+                <dd className="text-sm text-[#292722] break-all">
+                  {safeWebsiteHref ? (
+                    <a
+                      href={safeWebsiteHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-[#292722]/40 hover:decoration-[#292722] transition-colors"
+                    >
+                      {contact.website}
+                    </a>
+                  ) : (
+                    contact.website
+                  )}
+                </dd>
               </div>
               <div className="py-4">
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-[#5C574F] mb-1">
                   Email
                 </dt>
-                <dd className="text-sm text-[#292722]">{contact.email}</dd>
+                <dd className="text-sm text-[#292722]">
+                  {safeEmailHref ? (
+                    <a
+                      href={safeEmailHref}
+                      className="underline underline-offset-4 decoration-[#292722]/40 hover:decoration-[#292722] transition-colors"
+                    >
+                      {contact.email}
+                    </a>
+                  ) : (
+                    contact.email
+                  )}
+                </dd>
               </div>
               <div className="py-4">
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-[#5C574F] mb-1">

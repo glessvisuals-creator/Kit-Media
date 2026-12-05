@@ -22,8 +22,8 @@ export interface SlideMeta {
 }
 
 export const DEFAULT_CONTACT_DETAILS: ContactDetails = {
-  website: '[YOUR WEBSITE]',
-  email: '[YOUR PROFESSIONAL EMAIL]',
+  website: 'https://28wq6hxx56.wixsite.com/portfolio-pro',
+  email: 'Glesspro@hotmail.com',
   instagram: 'Gl.ess',
   location: 'Belgium',
 };

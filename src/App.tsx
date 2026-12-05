@@ -47,6 +47,14 @@ export default function App() {
         return {
           ...DEFAULT_CONTACT_DETAILS,
           ...parsed,
+          website:
+            !parsed.website || parsed.website === '[YOUR WEBSITE]'
+              ? DEFAULT_CONTACT_DETAILS.website
+              : parsed.website,
+          email:
+            !parsed.email || parsed.email === '[YOUR PROFESSIONAL EMAIL]'
+              ? DEFAULT_CONTACT_DETAILS.email
+              : parsed.email,
           instagram:
             !parsed.instagram || parsed.instagram === '[YOUR INSTAGRAM]'
               ? DEFAULT_CONTACT_DETAILS.instagram
